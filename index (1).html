@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bala Hariharan A B | EEE portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Bala Hariharan A B, an Electrical and Electronics Engineering student. It shows an introduction, projects, skills, hackathons and contact links over an animated circuit-board background.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#ffffffe8;--ink:#101528;--mute:#4d5670;--line:#cfd7ea;--blue:#3f46d8;--red:#d81f48;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#080a18;--card:#10142ae6;--ink:#eef1fb;--mute:#a4adc9;--line:#262d52;--blue:#8a90ff;--red:#ff5c7a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#080a18;--card:#10142ae6;--ink:#eef1fb;--mute:#a4adc9;--line:#262d52;--blue:#8a90ff;--red:#ff5c7a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+nav,header,main,footer{position:relative;max-width:920px;margin:auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:flex-end;padding-block:10px}
+#burger{width:44px;height:44px;display:grid;place-content:center;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+#burger span{width:22px;height:2px;background:var(--ink)}
+#menu{position:absolute;top:60px;right:20px;min-width:200px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 0}
+#menu a{display:block;padding:8px 18px}
+#burger:focus-visible{outline:2px solid var(--red)}
+#ball,#ring{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:20;opacity:0}
+#ball{width:6px;height:6px;margin:-3px;background:var(--blue)}
+#ring{width:32px;height:32px;margin:-16px;border:1.5px solid var(--blue);transition:translate .12s ease-out,scale .2s,background-color .2s}
+#ring.over{scale:1.4;background:color-mix(in srgb,var(--blue) 14%,transparent)}
+#ring.down{scale:.8}
+@media(prefers-reduced-motion:reduce){#ring{transition:none}}
+html.ball,html.ball *{cursor:none!important}
+a{color:var(--blue)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+nav a{color:var(--ink);text-decoration:none;white-space:nowrap;font-weight:500}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.15}
+header{display:flex;flex-wrap:wrap-reverse;gap:36px;align-items:center;justify-content:space-between;padding-block:56px}
+header>div:first-child{flex:1 1 320px}
+h1{font-size:clamp(2.4rem,9vw,4.2rem)}
+h1:hover{text-shadow:3px 0 var(--red),-3px 0 var(--blue)}
+.head{font-size:1.25rem;font-weight:600;margin:14px 0}
+.mute{color:var(--mute)}
+.btn{display:inline-block;margin:22px 10px 0 0;padding:10px 20px;border:1px solid var(--blue);border-radius:4px;text-decoration:none;font-weight:600}
+.btn.main{background:var(--blue);color:var(--bg)}
+.photo{width:200px;height:240px;border:2px dashed var(--blue);border-radius:4px 40px;display:grid;place-items:center;background:var(--card);color:var(--mute);margin:auto;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-size:1.8rem;margin-bottom:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+article{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:4px;padding:18px}
+article h3{margin-bottom:6px}
+.wide{grid-column:1/-1;border-left-color:var(--red)}
+ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+li{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:4px 12px}
+footer{padding-block:28px;color:var(--mute);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<nav><button type="button" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><div id="menu" hidden><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#events">Hackathons</a><a href="#contact">Contact</a></div></nav>
+<div id="ball" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
+<header>
+<div>
+<h1>Bala Hariharan A B</h1>
+<p class="head">Electrical and Electronics Engineering Student | Embedded Systems, E-Mobility and Programming</p>
+<p class="mute">First-year Electrical and Electronics Engineering student at KPRIET, Coimbatore.</p>
+<a class="btn main" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a>
+</div>
+<!-- Photo: replace the text below with <img src="photo.jpg" alt="Bala Hariharan A B"> -->
+<div class="photo">Photo coming soon</div>
+</header>
+<main>
+<section id="about">
+<h2>About me</h2>
+<p>I am an Electrical and Electronics Engineering student with a practical interest in embedded systems, programming and e-mobility. I learn by building, testing and improving: from a line following robot to driver safety systems. I am strengthening my skills in embedded C, PCB design and CAD, and I am looking for a core engineering opportunity with a strong multinational company, where I can contribute and keep learning.</p>
+<p class="mute" style="margin-top:12px">B.E. Electrical and Electronics Engineering, KPR Institute of Engineering and Technology (first year, ongoing).</p>
+</section>
+<section id="projects">
+<h2>Projects</h2>
+<div class="grid">
+<article class="wide"><h3>E-cycle (ongoing)</h3><p>Researching and prototyping an e-cycle, with a focus on electrical and electronic integration, component selection and testing.</p></article>
+<article><h3>Real-time driver safety system</h3><p>A system designed to monitor driving conditions in real time and help keep the driver safe.</p></article>
+<article><h3>Driver drowsiness detection</h3><p>A system designed to detect signs of driver sleepiness and raise an alert.</p></article>
+<article><h3>Li-Fi communication</h3><p>Sending information from one point to another using laser light.</p></article>
+<article><h3>Line following robot</h3><p>A robot that senses a marked line and steers itself along it.</p></article>
+<article><h3>Tesla lamp</h3><p>A hands-on high-voltage electronics build exploring wireless energy transfer.</p></article>
+</div>
+</section>
+<section id="skills">
+<h2>Skills</h2>
+<h3>Programming and web</h3><ul><li>C</li><li>Python</li><li>Web development</li></ul>
+<h3>Design tools</h3><ul><li>Fusion 360</li><li>CAD</li><li>KiCad</li><li>Proteus</li></ul>
+<h3>Courses completed</h3><ul><li>MATLAB Onramp</li><li>IoT course (Skill India)</li></ul>
+<h3>Currently learning</h3><ul><li>Embedded C</li><li>PCB design</li></ul>
+<h3>Languages</h3><ul><li>English</li><li>Japanese (learning)</li><li>Hindi (learning)</li></ul>
+</section>
+<section id="events">
+<h2>Hackathons and activities</h2>
+<div class="grid">
+<article><h3>24-hour hackathon</h3><p>Took part in a round-the-clock hackathon at KPRIET.</p></article>
+<article><h3>SparkFest 2K26</h3><p>National-level IEEE hackathon.</p></article>
+<article><h3>Waste to Wealth</h3><p>Project presentation on turning waste into value.</p></article>
+<article><h3>IGEN</h3><p>Participated in IGEN activity.</p></article>
+</div>
+</section>
+<section id="contact">
+<h2>Contact</h2>
+<p>I am open to core engineering opportunities and project collaboration.</p>
+<p><a href="mailto:balahariharan65@gmail.com">balahariharan65@gmail.com</a></p>
+<p><a href="https://www.linkedin.com/in/bala-hariharan-a-b-8411a03bb" target="_blank" rel="noopener">LinkedIn profile</a></p>
+</section>
+</main>
+<footer>Bala Hariharan A B, Coimbatore</footer>
+<script>
+// Live background: circuit-board traces with current pulses
+const c=document.querySelector('canvas'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=[];
+function size(){
+  c.width=innerWidth;c.height=innerHeight;
+  T=Array.from({length:Math.ceil(innerWidth/70)},(_,i)=>{
+    const a=i*70+20,y=Math.random()*innerHeight,d=(Math.random()<.5?-1:1)*40;
+    return{p:[[a,0],[a,y],[a+d,y+40],[a+d,innerHeight]],t:Math.random(),s:.001+Math.random()*.0015};
+  });
+  draw();
+}
+function draw(){
+  const s=getComputedStyle(document.documentElement),blue=s.getPropertyValue('--blue'),line=s.getPropertyValue('--line'),red=s.getPropertyValue('--red');
+  x.clearRect(0,0,c.width,c.height);
+  T.forEach((r,i)=>{
+    x.strokeStyle=line;x.beginPath();r.p.forEach((q,j)=>j?x.lineTo(...q):x.moveTo(...q));x.stroke();
+    x.beginPath();x.arc(...r.p[2],3,0,7);x.stroke();
+    const L=r.p.slice(1).map((q,j)=>Math.hypot(q[0]-r.p[j][0],q[1]-r.p[j][1]));
+    let d=r.t*L.reduce((a,b)=>a+b),j=0;
+    while(j<2&&d>L[j])d-=L[j++];
+    const f=d/L[j],A=r.p[j],B=r.p[j+1];
+    x.fillStyle=i%5?blue:red;x.beginPath();x.arc(A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,2.5,0,7);x.fill();
+  });
+}
+function tick(){T.forEach(r=>r.t=(r.t+r.s)%1);draw();requestAnimationFrame(tick)}
+let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;size()}else{c.height=innerHeight;draw()}});
+size();if(!still)tick();
+// Three-line menu
+const b=document.getElementById('burger'),m=document.getElementById('menu');
+const show=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o)};
+b.onclick=()=>show(m.hidden);
+m.onclick=()=>show(false);
+addEventListener('click',e=>{if(!e.target.closest('nav'))show(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
+// Round ball cursor, for mouse and touchpad only
+if(matchMedia('(pointer:fine)').matches){
+  const o=document.getElementById('ball'),g=document.getElementById('ring');
+  addEventListener('pointerdown',()=>g.classList.add('down'));
+  addEventListener('pointerup',()=>g.classList.remove('down'));
+  addEventListener('pointermove',e=>{
+    document.documentElement.classList.add('ball');
+    o.style.opacity=g.style.opacity=1;
+    o.style.translate=g.style.translate=`${e.clientX}px ${e.clientY}px`;
+    g.classList.toggle('over',!!e.target.closest('a,button'));
+  });
+  document.documentElement.addEventListener('mouseleave',()=>o.style.opacity=g.style.opacity=0);
+}
+</script>
+</body>
+</html>
